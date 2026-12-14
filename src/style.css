@@ -68,3 +68,36 @@ header{height:72px;padding-inline:max(24px,calc((100% - 1270px)/2))}
 .round-summary .matched{color:#c8e0ae}
 .round-review>.flat{margin-top:16px}
 @media(max-width:700px){.round-review .review-heading,.round-pair{grid-template-columns:minmax(0,1fr);gap:11px}.round-pair{gap:30px}.round-review h1{max-width:540px}}
+.archive{margin-top:30px;border-top:1px solid var(--line);padding-top:17px}
+.archive h3{margin:0 0 5px;font:750 26px/1.1 var(--display)}
+.archive ul{padding:0;margin:0;list-style:none}
+.archive li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:15px;padding:9px 0;border-bottom:1px solid var(--line)}
+.archive li div{display:grid;gap:3px;overflow-wrap:anywhere}
+.archive li small{color:var(--muted);font-size:13px}
+.archive button.flat{color:var(--signal);border:0;min-height:44px;padding-inline:10px}
+.summary-round,.round-review>.map-toggle{display:none}
+@media(max-width:700px){
+ .round-review .review-heading{gap:0;margin-bottom:12px}
+ .round-review h1{font-size:clamp(43px,11.5vw,64px);margin-bottom:9px}
+ .round-review .review-heading p{font-size:16px}
+ .round-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .round-pair>section{min-width:0;border-top:2px solid var(--line)}
+ .round-pair .round-summary{padding:10px 0}
+ .round-pair .round-summary h2{font-size:26px;margin-top:6px}
+ .round-pair .round-summary dl{display:grid;grid-template-columns:1fr;gap:8px}
+ .round-pair .round-summary p{font-size:14px;line-height:1.35}
+ .comparison-map:not(.is-open){display:none}
+ .round-pair:has(.comparison-map.is-open){grid-template-columns:1fr}
+ .round-pair:has(.comparison-map.is-open) .round-summary dl{grid-template-columns:1fr 1fr}
+ .summary-round{display:inline}
+ .round-review>.map-toggle{display:flex}
+ .round-review>.flat{margin-top:8px;width:100%;min-height:46px}
+}
+.drill .radio{border-left:2px solid var(--signal);padding-left:13px;margin:13px 0 17px;display:grid;gap:4px}
+.radio .tag,.coach-action .tag{letter-spacing:.1em;color:var(--signal)}
+.coach-action{border-top:1px solid var(--line);margin-top:12px;padding-top:9px}
+.coach-action h3{margin:4px 0 5px;font:750 24px/1.05 var(--display)}
+.comparison-note{color:var(--muted);font-size:14px;max-width:680px}
+@media(max-width:700px){.coach-action h3{font-size:22px}.round-pair .coach-action p{margin-bottom:5px}}
+.coach form .pair-option{display:flex;align-items:center;gap:8px;font-size:15px}
+.pair-option input{width:20px;min-height:20px;accent-color:var(--signal)}

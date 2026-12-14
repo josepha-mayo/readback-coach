@@ -1,29 +1,26 @@
 # Readback
 
-Readback is a VALORANT rehearsal tool. A coach turns an observation from scouting into a decision a player can practice before the next scrim. It does not predict what an opponent will do.
+Readback is a browser-based coaching rehearsal for VALORANT. A coach can test whether a player makes the right decision with the information they actually heard.
 
-## Try it
+[Try the live demo](https://josepha-mayo.github.io/readback-coach/). Play both fictional rounds as the B anchor. Stay on B both times to see two different follow-ups: rehearse a missing teammate callout, or rehearse acting on a callout the anchor received.
 
-1. On the start screen, make both calls. Open **Compare both calls** to see how the same team plan produces different decisions when the spike is spotted.
-2. In **Coach desk**, load an example or write your own brief. Give the player a question, the team plan, and only what they know at the chosen moment. Pick the expected call and optionally add a source link and timestamp for yourself.
-3. Create and save the player brief. In another browser profile, choose **Open brief**, import the file, make a call, and save the return.
-4. Back in **Coach desk**, open that return. A committed wrong call prompts a replay and discussion; uncertainty prompts a clarification of the signal.
-
-The examples are fictional. No account, team data, or match footage is bundled. The player file contains the question, plan and cue, not the coach's expected answer or source. This is cooperative rehearsal, not an authenticated assessment. A second copy of the same return does not increase the count. If it reuses the same ID with a changed call or role, the original stays.
-
-## Run locally
-
-Use Node.js 22.12+ and npm. From the repo root:
+## Run it
+Requires Node.js 20.19+ (or 22.12+).
 
 ```sh
 npm ci
 npm run dev
+npm run build -- --base=./
 ```
 
-Open the local URL Vite prints. For static hosting, run `npm run build` and serve `dist/` over HTTPS. For a repository subpath, build with `npm run build -- --base=./`. Use localhost or HTTPS for browser-generated IDs; do not open the built HTML directly from disk.
+## Coach workflow
+1. Open **Coach desk**. Write the shared player view and plan. For a paired drill, turn on **Compare with and without a callout**, enter that callout and choose the expected decision for each round.
+2. Save the brief and load it in a separate browser profile under **Open brief**. It carries the shared cue and planned second-round callout, not the expected answers or the coach's source reference. Lock both calls before exporting the return.
+3. In **Coach desk**, open the return. The active brief's identifier and number of decisions must match. Duplicate returns are ignored; a conflicting copy cannot replace the first one. Saved briefs and their returns stay in that browser.
 
-## Evidence
+These are local, cooperative files, not authenticated player records. The fictional example is not opponent analysis. Browser tests verify the workflow, not team performance.
 
-Browser tests exercise separate coach and player profiles, the two-cue comparison, and return handling. The app does not establish opponent tendencies, verify source timing, or measure player or coach improvement.
+## Test
+After building, run `python .qa/integrity.py` with Python Playwright and Chromium available. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` if using a local Chromium binary. The test covers paired and single briefs, two browser profiles, wrong-brief and conflicting imports, saved drills, and mobile comparison.
 
-To repeat the return checks, install Playwright for Python in a virtual environment, run `python -m playwright install chromium`, then run `python .qa/integrity.py` from the repo root after building.
+See [AI Showcase](AI_SHOWCASE.md) for how JetBrains Junie contributed regression design. The app code is MIT-licensed; font licenses are under `public/fonts`.

@@ -1,12 +1,29 @@
 # Readback
-Readback helps a VALORANT coach turn a scouting cue into a team rehearsal. What should your anchor call when a fallback cue appears, when it doesn't, and when nobody can verify it?
 
-**Try it:** open Coach desk and load the two demo cases. Save a brief and import it from a second browser profile. Choose Anchor, make a call, and export the return under Team review. Back in the coach profile, open the return and preview the next cue. The examples are original and fictional, not statistics about any team.
+Readback is a VALORANT rehearsal tool. A coach turns an observation from scouting into a decision a player can practice before the next scrim. It does not predict what an opponent will do.
 
-**Build:** Python 3.10 or newer; no packages required. Run `python build.py dist/index.html`. Open the built file in a current browser or serve `dist` over HTTPS. No account, database or network connection is required. Browser crypto is used to match an anonymous role return to the coach's own case. The coach brief contains the authored answer; use it with cooperating practice participants, not for high-stakes testing.
+## Try it
 
-**Scouting and rehearsal are separate.** Matching situation labels can prompt a coach to review clips; it does not establish a team tendency or automatically put a clip in practice. A coach defines the cutoff and what the player could observe. Missing evidence remains Unknown. A local clip's declared start and decoded duration must fit the cutoff; this cannot verify the source or its timing independently.
+1. On the start screen, make both calls. Open **Compare both calls** to see how the same team plan produces different decisions when the spike is spotted.
+2. In **Coach desk**, load an example or write your own brief. Give the player a question, the team plan, and only what they know at the chosen moment. Pick the expected call and optionally add a source link and timestamp for yourself.
+3. Create and save the player brief. In another browser profile, choose **Open brief**, import the file, make a call, and save the return.
+4. Back in **Coach desk**, open that return. A committed wrong call prompts a replay and discussion; uncertainty prompts a clarification of the signal.
 
-**Development tools.** Junie CLI 26.12.1 helped design regression checks covering duplicate conflicting returns and the review cutoff. We chose not to automate case assignment: the coach has to pick practice cases explicitly. ChatGPT/Codex assisted design, code and tests.
+The examples are fictional. No account, team data, or match footage is bundled. The player file contains the question, plan and cue, not the coach's expected answer or source. This is cooperative rehearsal, not an authenticated assessment. A second copy of the same return does not increase the count. If it reuses the same ID with a changed call or role, the original stays.
 
-**Evidence boundary.** Scripted browser tests verify the workflow. We have not measured coaching benefit or player performance. No game client, match feed, organizer data, real-team assets or private returns are included.
+## Run locally
+
+Use Node.js 22.12+ and npm. From the repo root:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL Vite prints. For static hosting, run `npm run build` and serve `dist/` over HTTPS. For a repository subpath, build with `npm run build -- --base=./`. Use localhost or HTTPS for browser-generated IDs; do not open the built HTML directly from disk.
+
+## Evidence
+
+Browser tests exercise separate coach and player profiles, the two-cue comparison, and return handling. The app does not establish opponent tendencies, verify source timing, or measure player or coach improvement.
+
+To repeat the return checks, install Playwright for Python in a virtual environment, run `python -m playwright install chromium`, then run `python .qa/integrity.py` from the repo root after building.
